@@ -121,6 +121,7 @@ export function Arsenal({ state, session }) {
     <Card className="side-panel arsenal" aria-labelledby="arsenal-title">
       <PanelHeading id="arsenal-title" icon={Crosshair} title="Arsenal" />
       <div className="tower-list">{TOWERS.map((tower, type) => <TowerCard key={tower.name} type={type} state={state} session={session} />)}</div>
+      <div className="shortcut-bar" aria-label="Keyboard shortcuts"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Select</span><span><kbd>Space</kbd> Launch</span><span><kbd>P</kbd> Pause</span></div>
     </Card>
   );
 }
@@ -129,7 +130,6 @@ export function CampaignDetails({ state, session }) {
   return (
     <aside className="side-stack" aria-label="Tower details and wave forecast">
       {state.tower ? <Inspector state={state} session={session} /> : <Forecast state={state} />}
-      <div className="shortcut-bar" aria-label="Keyboard shortcuts"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Select</span><span><kbd>Space</kbd> Launch</span><span><kbd>P</kbd> Pause</span></div>
     </aside>
   );
 }
@@ -161,13 +161,16 @@ export function PerformancePanel({ state, session }) {
     <aside className="side-stack" aria-label="Benchmark controls">
       <Card className="side-panel" aria-labelledby="benchmark-title">
         <PanelHeading id="benchmark-title" icon={FlaskConical} title="Scenario" />
-        <div className="mt-3 grid gap-1.5" aria-label="Implementation">
-          {STAGES.map((stage, index) => <Button key={stage.name} variant="outline" className="stage-option" aria-pressed={state.stage === index} onClick={() => session.resetLab(index)}><span>{stage.name}</span><small>{stage.detail}</small></Button>)}
+        <div className="stage-options mt-3 grid gap-1.5" aria-label="Implementation">
+          {STAGES.map((stage, index) => <Button key={stage.name} variant="outline" className="stage-option" aria-pressed={state.stage === index} aria-description={stage.detail} onClick={() => session.resetLab(index)}>{stage.name}</Button>)}
         </div>
-        <label htmlFor="lab-load" className="mt-3 block text-sm font-semibold">Entity load</label>
-        <select id="lab-load" className="load-select" value={state.preset} onChange={event => session.resetLab(state.stage, Number(event.target.value))}>
-          {PRESETS.map((preset, index) => <option key={preset.label} value={index}>{preset.label} · {formatNumber(preset.enemies)} enemies</option>)}
-        </select>
+        <p className="stage-description">{STAGES[state.stage].detail}</p>
+        <div className="scenario-load">
+          <label htmlFor="lab-load" className="block text-sm font-semibold">Entity load</label>
+          <select id="lab-load" className="load-select" value={state.preset} onChange={event => session.resetLab(state.stage, Number(event.target.value))}>
+            {PRESETS.map((preset, index) => <option key={preset.label} value={index}>{preset.label} · {formatNumber(preset.enemies)} enemies</option>)}
+          </select>
+        </div>
       </Card>
       <Card className="side-panel" aria-labelledby="measurement-title">
         <PanelHeading id="measurement-title" icon={Activity} title="Frame timing"><span className="panel-marker">{state.meter?.result ? 'SAMPLE' : 'LIVE'}</span></PanelHeading>

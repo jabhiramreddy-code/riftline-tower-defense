@@ -34,7 +34,7 @@ function App() {
   }, [session]);
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-mode={state.mode}>
       <Header state={state} session={session} />
       <main className="game-main">
         <Stats state={state} />

@@ -1,10 +1,10 @@
 # Riftline performance results
 
-The current build met both frame targets at **5,000 enemies, 100 towers, and 1,000 projectiles**, with **100.0%** of frames at 45 FPS or faster and **0.0%** above 33 ms.
+At **5,000 enemies, 100 towers, and 1,000 projectiles**, the current build’s repeat sample met both frame targets, with **99.4%** of frames at 45 FPS or faster and **0.0%** above 33 ms. The first sample missed both targets. Both runs are recorded below.
 
 ## Latest build comparison
 
-The first three samples were captured consecutively. The across-board combination recheck used the current packaged build and the same load.
+The first three samples were captured consecutively. The rechecks used the same load after the combination and desktop layout updates.
 
 | Implementation | Frames | Avg. FPS | At 45 FPS or faster | Above 33 ms | p95 frame | Simulation / frame | Canvas / frame |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -12,6 +12,8 @@ The first three samples were captured consecutively. The across-board combinatio
 | Cached sprites and culling | 575 | 71.9 | 97.4% | 0.5% | 20.8 ms | 2.05 ms | 4.32 ms |
 | Spatial grid added | 829 | 103.5 | 100.0% | 0.0% | 12.6 ms | 0.30 ms | 3.49 ms |
 | Across-board combination recheck | 878 | 109.6 | 100.0% | 0.0% | 12.5 ms | 0.27 ms | 3.43 ms |
+| Compact layout recheck | 358 | 44.8 | 67.0% | 16.5% | 41.4 ms | 1.66 ms | 7.51 ms |
+| Compact layout repeat | 720 | 90.0 | 99.4% | 0.0% | 16.8 ms | 0.45 ms | 4.07 ms |
 
 ## Tower-combination build comparison
 
@@ -53,7 +55,7 @@ All rows use 100 towers and 1,000 simultaneous projectiles. A row passes when at
 | Final build repeat | 10,000 | 36.2 | 26.9% | 35.9% | 37.5 ms | Missed |
 | Final build | 20,000 | 15.3 | 0.0% | 100.0% | 75.0 ms | Missed |
 
-The baseline met the targets at 5,000 in one run, missed them at the same load in two later runs, and missed them at 7,500. The final configuration passed all eight samples at 5,000 and one at 7,500. System load varied over the runs, particularly at 7,500 and above. At 7,500, caching and culling reduced Canvas time from 23.15 to 9.62 ms per frame in consecutive samples. The grid then reduced simulation time from 13.65 to 2.47 ms per frame.
+The baseline met the targets at 5,000 in one run, missed them at the same load in two later runs, and missed them at 7,500. The final configuration passed nine of ten samples at 5,000 and one at 7,500. Frame timing varied between runs at the same load. At 7,500, caching and culling reduced Canvas time from 23.15 to 9.62 ms per frame in consecutive samples. The grid then reduced simulation time from 13.65 to 2.47 ms per frame.
 
 ## How it was measured
 

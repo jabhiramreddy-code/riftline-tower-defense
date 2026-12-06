@@ -190,7 +190,7 @@
 .combine-bonus { display: flex; align-items: center; gap: .35rem; margin-top: .55rem; color: #a3e5de; font-size: var(--type-small); }
 .combine-bonus > svg { flex-shrink: 0; }
 .combine-options { margin-top: .5rem; color: #b8c7d2; font-size: var(--type-small); line-height: 1.45; }
-.shortcut-bar { display: flex; flex-wrap: wrap; gap: .45rem .8rem; align-items: center; padding: .55rem .65rem; border: 1px solid #23323e; border-radius: 8px; color: #b3c3d0; font-size: var(--type-label); }
+.shortcut-bar { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; margin-top: .65rem; color: #b3c3d0; font-size: var(--type-label); }
 .shortcut-bar span { display: flex; gap: .22rem; align-items: center; }
 
 .outcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem; background: #111d27; }
@@ -222,9 +222,10 @@
 .guide-actions > div { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; }
 .guide-actions [data-slot="button"] { min-height: 2.75rem; padding-inline: .58rem; }
 
-.stage-option { display: grid; min-height: 2.75rem; justify-content: start; gap: .14rem; padding: .45rem .6rem; text-align: left; }
-.stage-option > small { color: #b9c7d3; font-size: var(--type-small); font-weight: 500; line-height: 1.35; }
+.stage-option { min-height: 2.75rem; padding: .4rem .55rem; }
 .stage-option[aria-pressed="true"] { border-color: #8b6247; background: #362922; color: #ffd5b9; }
+.stage-description { margin-top: .4rem; color: #b9c7d3; font-size: var(--type-small); line-height: 1.35; }
+.scenario-load { margin-top: .65rem; }
 .load-select { width: 100%; min-height: 2.75rem; margin-top: .28rem; padding: .35rem .6rem; border: 1px solid #435666; border-radius: 6px; background: #131f29; color: #e7eef3; font-size: var(--type-body); }
 .load-select:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .measure-list { display: grid; gap: .2rem; margin-top: .45rem; }
@@ -236,17 +237,41 @@
 .result-flag[data-pass="true"] { color: #95ead0; }
 
 @media (min-width: 63rem) {
-  .site-shell { width: min(100% - 3rem, 1432px, max(59rem, calc(166dvh - 280px))); }
+  .site-shell { --campaign-map-offset: 64px; width: min(100% - 2rem, 1432px, max(61rem, calc(166dvh - var(--campaign-map-offset)))); padding-block: .7rem; }
+  .site-shell[data-mode="lab"] { width: min(100% - 2rem, 1432px, max(57rem, calc(166dvh - 162px))); }
+  .site-header { margin-bottom: .65rem; }
+  .game-main, .game-grid { gap: .65rem; }
+  .stat-card { padding: .45rem .65rem; }
+  .stat-caption { display: none; }
+  .board-head { min-height: 3.15rem; padding: .35rem .65rem; }
+  .board-controls, .map-footer { padding: .4rem .65rem; }
+  .side-panel { padding: .6rem .7rem; }
+}
+
+@media (min-width: 63rem) and (max-height: 47rem) {
+  .site-shell { --campaign-map-offset: 138px; }
 }
 
 @container game (min-width: 56rem) {
   .game-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, .36fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: 'battlefield arsenal' 'battlefield details';
+    grid-template-columns: minmax(10rem, .27fr) minmax(0, 1fr) minmax(16.5rem, .4fr);
+    grid-template-areas: 'arsenal battlefield details';
   }
-  .game-grid[data-mode="lab"] { grid-template-rows: auto; grid-template-areas: 'battlefield details'; }
+  .game-grid[data-mode="lab"] {
+    grid-template-columns: minmax(0, 1fr) minmax(20.5rem, .52fr);
+    grid-template-areas: 'battlefield details';
+  }
   .tower-list { grid-template-columns: minmax(0, 1fr); }
+  .tower-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'icon price' 'copy copy'; gap: .3rem .2rem; }
+  .tower-icon { width: 1.9rem; }
+  .stage-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scenario-load { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem; }
+  .scenario-load .load-select { margin-top: 0; }
+  .game-grid[data-mode="lab"] .side-stack { gap: .55rem; }
+  .measure-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .65rem; }
+  .measure-list div { align-content: start; padding-block: .16rem; line-height: 1.25; }
+  .measure-list dt { width: 100%; }
+  .measure-list dd { margin-left: 0; }
 }
 
 @container game (max-width: 40rem) {
